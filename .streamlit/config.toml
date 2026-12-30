@@ -1,0 +1,15 @@
+[server]
+# Only this computer can open the page.
+address = "localhost"
+showEmailPrompt = false
+
+[client]
+# Hide Streamlit's own menu and Deploy button.
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#1f4e79"

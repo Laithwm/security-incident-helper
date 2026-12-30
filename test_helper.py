@@ -1,6 +1,7 @@
 """Quick checks that don't need the AI model. Run with:  python -m pytest"""
 
 import helper
+import next_steps
 
 REPORT = "On May 4 a clerk emailed the payroll file to the wrong address."
 
@@ -30,7 +31,7 @@ def test_invented_or_empty_quote_is_rejected():
 
 def test_empty_and_invented_details_count_as_missing():
     suggestion = make_suggestion(how_many_affected="500 people")
-    missing = helper.find_missing(suggestion, REPORT)
+    missing = helper.find_missing(suggestion, REPORT, "error")
     assert helper.DETAILS["when_it_happened"] not in missing
     assert helper.DETAILS["how_many_affected"] in missing
     assert helper.DETAILS["action_taken"] in missing
@@ -38,8 +39,8 @@ def test_empty_and_invented_details_count_as_missing():
 
 def test_attack_method_is_only_missing_for_attacks():
     method = helper.DETAILS["how_they_got_in"]
-    assert method in helper.find_missing(make_suggestion(type="hacking"), REPORT)
-    assert method not in helper.find_missing(make_suggestion(type="error"), REPORT)
+    assert method in helper.find_missing(make_suggestion(), REPORT, "hacking")
+    assert method not in helper.find_missing(make_suggestion(), REPORT, "error")
 
 
 def test_every_detail_has_a_box_in_the_form():
@@ -56,3 +57,12 @@ def test_correction_is_saved_next_to_the_ai_answer(tmp_path):
     helper.save_review(db, "r1", REPORT, make_suggestion(type="hacking"), [], "error")
     assert db.execute("SELECT ai_type, final_type FROM reviews").fetchone() == ("hacking", "error")
     db.close()
+
+
+def test_made_up_numbers_are_found():
+    assert helper.find_new_numbers("On May 4, 300 people were affected.", REPORT) == ["300"]
+    assert helper.find_new_numbers("It happened on May 4.", REPORT) == []
+
+
+def test_every_type_has_next_steps():
+    assert set(next_steps.NEXT_STEPS) == set(helper.TYPES)

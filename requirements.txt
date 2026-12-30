@@ -1,3 +1,4 @@
 ollama>=0.6
+streamlit>=1.69
 pydantic>=2
 pytest
