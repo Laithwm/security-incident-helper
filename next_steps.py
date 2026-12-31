@@ -19,6 +19,7 @@ NEXT_STEPS = {
         "Rebuild the devices and restore from a backup made before the infection.",
     ],
     "social": [
+        "Check the sender, the links and the context to confirm it's really phishing.",
         "Reset the person's password and sign out all their open sessions.",
         "If money or bank details were involved, call the bank straight away.",
         "Block the sender, and find out who else got the same message or call.",
