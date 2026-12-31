@@ -1,6 +1,6 @@
 """What a security team should do next, for each type of incident.
 
-These lists are written by people, not by the AI, so the advice is the same every time.
+These are fixed lists. The model does not generate them, so the advice is the same every time.
 They draw on public guidance from the UK's NCSC, CISA in the US and Ireland's Data
 Protection Commission. A real team would replace them with its own procedures.
 """
